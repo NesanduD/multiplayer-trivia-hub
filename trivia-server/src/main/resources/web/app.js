@@ -128,22 +128,36 @@
     els.gameView.classList.remove("hidden");
   }
 
-  function colorFor(name) {
+  const FACES = [
+    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffb067"/><path d="M12 30 20 8l12 18z" fill="#ff8f2a"/><path d="M52 30 44 8 32 26z" fill="#ff8f2a"/><path d="M16 28 23 14l8 12z" fill="#ffe7cf"/><path d="M48 28 41 14 33 26z" fill="#ffe7cf"/><ellipse cx="32" cy="40" rx="12" ry="9" fill="#fff8f1"/><circle cx="25" cy="33" r="2.5" fill="#3a2a22"/><circle cx="39" cy="33" r="2.5" fill="#3a2a22"/><path d="M32 37 29 41.5h6z" fill="#e15a3a"/></svg>`,
+    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#f6c7a1"/><path d="M14 30 18 12l14 14z" fill="#f3b183"/><path d="M50 30 46 12 32 26z" fill="#f3b183"/><path d="M16 28 20 16l8 10z" fill="#f7a8c4"/><path d="M48 28 44 16 36 26z" fill="#f7a8c4"/><circle cx="24" cy="34" r="2.4" fill="#3a2a22"/><circle cx="40" cy="34" r="2.4" fill="#3a2a22"/><path d="M32 38.5 29.6 42h4.8z" fill="#e989a8"/><path d="M14 38h8M42 38h8M16 42h7M41 42h7" stroke="#c9846a" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#f7f4ef"/><circle cx="16" cy="16" r="10" fill="#2c2c2c"/><circle cx="48" cy="16" r="10" fill="#2c2c2c"/><ellipse cx="22" cy="34" rx="8" ry="9" fill="#2c2c2c"/><ellipse cx="42" cy="34" rx="8" ry="9" fill="#2c2c2c"/><circle cx="24" cy="34" r="2.3" fill="#fff"/><circle cx="44" cy="34" r="2.3" fill="#fff"/><ellipse cx="32" cy="44" rx="4" ry="3" fill="#2c2c2c"/></svg>`,
+    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#cbb6ee"/><circle cx="22" cy="32" r="10" fill="#fff"/><circle cx="42" cy="32" r="10" fill="#fff"/><circle cx="22" cy="33" r="4.2" fill="#3a3158"/><circle cx="42" cy="33" r="4.2" fill="#3a3158"/><circle cx="23.4" cy="31.6" r="1.4" fill="#fff"/><circle cx="43.4" cy="31.6" r="1.4" fill="#fff"/><path d="M32 40 28.5 45h7z" fill="#f0a35e"/></svg>`,
+    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="24" fill="#ffe9f1"/><ellipse cx="18" cy="18" rx="7" ry="16" fill="#ffd3e4"/><ellipse cx="46" cy="18" rx="7" ry="16" fill="#ffd3e4"/><ellipse cx="18" cy="18" rx="3.2" ry="10" fill="#ffb4cf"/><ellipse cx="46" cy="18" rx="3.2" ry="10" fill="#ffb4cf"/><circle cx="25" cy="38" r="2.3" fill="#5a3b4a"/><circle cx="39" cy="38" r="2.3" fill="#5a3b4a"/><ellipse cx="32" cy="44" rx="3" ry="2.2" fill="#f28ab4"/></svg>`,
+    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="#c68642"/><circle cx="14" cy="16" r="9" fill="#c68642"/><circle cx="50" cy="16" r="9" fill="#c68642"/><circle cx="14" cy="16" r="4.5" fill="#e7c08a"/><circle cx="50" cy="16" r="4.5" fill="#e7c08a"/><ellipse cx="32" cy="42" rx="10" ry="8" fill="#f3ddb8"/><circle cx="25" cy="34" r="2.4" fill="#3a2a22"/><circle cx="39" cy="34" r="2.4" fill="#3a2a22"/><ellipse cx="32" cy="40" rx="3.2" ry="2.4" fill="#8d5a32"/></svg>`,
+    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="24" fill="#7dce82"/><circle cx="20" cy="22" r="9" fill="#fff"/><circle cx="44" cy="22" r="9" fill="#fff"/><circle cx="20" cy="22" r="4" fill="#245c32"/><circle cx="44" cy="22" r="4" fill="#245c32"/><path d="M22 42c3 5 17 5 20 0" fill="none" stroke="#245c32" stroke-width="2.4" stroke-linecap="round"/><circle cx="18" cy="40" r="3" fill="#f7b4c8" opacity=".8"/><circle cx="46" cy="40" r="3" fill="#f7b4c8" opacity=".8"/></svg>`,
+    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#31455c"/><ellipse cx="32" cy="42" rx="14" ry="12" fill="#f7f4ef"/><circle cx="24" cy="30" r="2.4" fill="#f7f4ef"/><circle cx="40" cy="30" r="2.4" fill="#f7f4ef"/><path d="M32 34 27 39h10z" fill="#f0a35e"/></svg>`,
+    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#e8b86d"/><ellipse cx="12" cy="36" rx="10" ry="14" fill="#d39a45"/><ellipse cx="52" cy="36" rx="10" ry="14" fill="#d39a45"/><circle cx="25" cy="32" r="2.4" fill="#3a2a22"/><circle cx="39" cy="32" r="2.4" fill="#3a2a22"/><ellipse cx="32" cy="40" rx="5" ry="4" fill="#f6e2c4"/><ellipse cx="32" cy="46" rx="4" ry="3" fill="#e15a3a"/></svg>`,
+    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#f2c14e"/><circle cx="32" cy="36" r="16" fill="#ffe7a3"/><circle cx="26" cy="34" r="2.3" fill="#3a2a22"/><circle cx="38" cy="34" r="2.3" fill="#3a2a22"/><path d="M32 38 29.5 41.5h5z" fill="#e07a4a"/><path d="M18 22c4 4 6 4 8-1M46 22c-4 4-6 4-8-1" fill="none" stroke="#c9842a" stroke-width="2" stroke-linecap="round"/></svg>`,
+  ];
+
+  function faceIndex(name) {
+    const key = (name || "?").trim().toLowerCase();
     let hash = 0;
-    for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
-    return `hsl(${hash % 360} 72% 62%)`;
+    for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+    return hash % FACES.length;
   }
 
   function avatar(name) {
     const span = document.createElement("span");
     span.className = "avatar";
-    span.style.background = colorFor(name || "?");
-    span.textContent = (name || "?").trim().charAt(0).toUpperCase();
+    span.setAttribute("aria-hidden", "true");
+    span.innerHTML = FACES[faceIndex(name)];
     return span;
   }
 
   function celebrate() {
-    const colors = ["#2fe39a", "#ffc857", "#7dffc7", "#5ec8ff", "#ff6b7a"];
+    const colors = ["#b7d6f5", "#ffc857", "#d6e8f8", "#5ec8ff", "#ff6b7a"];
     for (let i = 0; i < 28; i++) {
       const bit = document.createElement("span");
       bit.className = "confetti";
@@ -220,6 +234,7 @@
   }
 
   async function loadLab() {
+    if (!els.conceptGrid) return;
     try {
       const res = await fetch("/api/network-lab");
       const data = await res.json();
@@ -235,29 +250,105 @@
     }
   }
 
+  function emptyNote(text) {
+    const p = document.createElement("p");
+    p.className = "empty-note";
+    p.textContent = text;
+    return p;
+  }
+
+  function renderBoard(board) {
+    els.statsBox.replaceChildren();
+    if (!board.length) {
+      els.statsBox.appendChild(emptyNote("Play a match to fill the board."));
+      return;
+    }
+    const top = Math.max(...board.map((p) => Number(p.totalScore) || 0), 1);
+    board.forEach((p, i) => {
+      const row = document.createElement("article");
+      row.className = "rank-row" + (i === 0 ? " is-first" : "");
+      const place = document.createElement("span");
+      place.className = "rank-place";
+      place.textContent = String(i + 1);
+      const who = document.createElement("div");
+      who.className = "rank-who";
+      who.appendChild(avatar(p.playerName));
+      const name = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = p.playerName || "Player";
+      const meta = document.createElement("span");
+      const played = Number(p.matchesPlayed) || 0;
+      const wins = Number(p.wins) || 0;
+      meta.textContent = `${played} ${played === 1 ? "match" : "matches"} · ${wins} ${wins === 1 ? "win" : "wins"}`;
+      name.append(strong, meta);
+      who.appendChild(name);
+      const score = document.createElement("div");
+      score.className = "rank-score";
+      const pts = document.createElement("strong");
+      pts.textContent = String(p.totalScore ?? 0);
+      const label = document.createElement("span");
+      label.textContent = "pts";
+      score.append(pts, label);
+      const bar = document.createElement("div");
+      bar.className = "rank-bar";
+      const fill = document.createElement("span");
+      fill.style.width = `${Math.max(8, Math.round(((Number(p.totalScore) || 0) / top) * 100))}%`;
+      bar.appendChild(fill);
+      row.append(place, who, score, bar);
+      els.statsBox.appendChild(row);
+    });
+  }
+
+  function renderHistory(matches) {
+    els.historyBox.replaceChildren();
+    if (!matches.length) {
+      els.historyBox.appendChild(emptyNote("No matches yet."));
+      return;
+    }
+    matches.slice(0, 8).forEach((m) => {
+      const card = document.createElement("article");
+      card.className = "match-card";
+      const head = document.createElement("div");
+      head.className = "match-head";
+      const title = document.createElement("strong");
+      title.textContent = m.roomName || "Trivia Room";
+      const when = document.createElement("span");
+      when.textContent = m.endedAt ? new Date(m.endedAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+      head.append(title, when);
+      const scores = document.createElement("ol");
+      scores.className = "match-scores";
+      const sorted = [...(m.scores || [])].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+      sorted.forEach((s, i) => {
+        const li = document.createElement("li");
+        if (i === 0) li.className = "winner";
+        const n = document.createElement("span");
+        n.textContent = s.playerName || "Player";
+        const sc = document.createElement("strong");
+        sc.textContent = String(s.score ?? 0);
+        li.append(n, sc);
+        scores.appendChild(li);
+      });
+      card.append(head, scores);
+      els.historyBox.appendChild(card);
+    });
+  }
+
   async function loadStats() {
     try {
       const [boardRes, matchRes] = await Promise.all([fetch("/api/leaderboard"), fetch("/api/matches")]);
       const board = await boardRes.json();
       const matches = await matchRes.json();
-      els.statsBox.textContent = board.length
-        ? board.map((p, i) => `${i + 1}. ${p.playerName} — ${p.totalScore} pts`).join("\n")
-        : "Play a match to fill the board.";
-      els.historyBox.textContent = matches.length
-        ? matches.slice(0, 10).map((m) => {
-            const scores = (m.scores || []).map((s) => `${s.playerName}:${s.score}`).join(", ");
-            return `${m.roomName}\n  ${scores}`;
-          }).join("\n\n")
-        : "No matches yet.";
+      renderBoard(Array.isArray(board) ? board : []);
+      renderHistory(Array.isArray(matches) ? matches : []);
     } catch (err) {
-      els.statsBox.textContent = err.message;
+      els.statsBox.replaceChildren(emptyNote(err.message || "Scores unavailable"));
     }
   }
 
   async function loadPlayers() {
     try {
       const res = await fetch("/api/players");
-      const players = await res.json();
+      const players = (await res.json()).filter((p) => p.connected !== false);
       els.playerList.innerHTML = "";
       if (!players.length) {
         const li = document.createElement("li");
@@ -293,7 +384,7 @@
   }
 
   function connect(opts = {}) {
-    const resume = !!opts.resume && !!sessionToken;
+    const resume = !opts.fresh && !!sessionToken;
     const name = els.playerName.value.trim() || playerName || "Player";
     playerName = name;
     intentionalClose = false;
@@ -414,13 +505,33 @@
         loadPlayers();
         refreshRooms();
         break;
-      case "ERROR":
-        if (String(msg.error || "").toLowerCase().includes("token")) {
+      case "ERROR": {
+        const err = String(msg.error || "");
+        const lower = err.toLowerCase();
+        if (lower.includes("still active") && resumeAttempts < 3) {
+          resumeAttempts += 1;
+          intentionalClose = true;
+          if (ws) ws.close();
+          setTimeout(() => {
+            intentionalClose = false;
+            connect();
+          }, 400);
+          break;
+        }
+        if (lower.includes("token") || lower.includes("not recoverable") || lower.includes("recovery window")) {
           sessionToken = null;
           sessionStorage.removeItem("triviaSessionToken");
+          intentionalClose = true;
+          if (ws) ws.close();
+          setTimeout(() => {
+            intentionalClose = false;
+            connect({ fresh: true });
+          }, 200);
+          break;
         }
-        toast(msg.error || "Something went wrong", true);
+        toast(err || "Something went wrong", true);
         break;
+      }
       case "PONG": {
         const sent = msg.extra && msg.extra.clientTime ? Number(msg.extra.clientTime) : null;
         if (sent) {
@@ -480,6 +591,7 @@
     const mine = !system && from && playerName && from === playerName;
     const line = document.createElement("div");
     line.className = "chat-line " + (system ? "system" : mine ? "mine" : "theirs");
+    if (!system) line.appendChild(avatar(from));
     const bubble = document.createElement("div");
     bubble.className = "chat-bubble";
     if (!system) {
@@ -609,7 +721,13 @@
     (msg.options || []).forEach((opt, i) => {
       const btn = document.createElement("button");
       btn.className = "option";
-      btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+      const letter = document.createElement("span");
+      letter.className = "opt-letter";
+      letter.textContent = String.fromCharCode(65 + i);
+      const label = document.createElement("span");
+      label.className = "opt-label";
+      label.textContent = opt;
+      btn.append(letter, label);
       btn.style.animationDelay = `${i * 0.05}s`;
       btn.classList.add("animate-in");
       btn.onclick = () => submitAnswer(i);
@@ -649,8 +767,16 @@
     ranked.forEach((s, idx) => {
       const li = document.createElement("li");
       if (idx === 0) li.classList.add("leader");
-      li.appendChild(avatar(s.playerName));
-      li.appendChild(document.createTextNode(` ${idx + 1}. ${s.playerName} · ${s.score}`));
+      const place = document.createElement("span");
+      place.className = "live-place";
+      place.textContent = String(idx + 1);
+      const name = document.createElement("span");
+      name.className = "live-name";
+      name.textContent = s.playerName || "Player";
+      const pts = document.createElement("strong");
+      pts.className = "live-pts";
+      pts.textContent = String(s.score ?? 0);
+      li.append(place, avatar(s.playerName), name, pts);
       els.scoreList.appendChild(li);
     });
   }
@@ -730,7 +856,6 @@
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
       tab.classList.add("active");
       $("tab-" + tab.dataset.tab).classList.add("active");
-      if (tab.dataset.tab === "lab") loadLab();
       if (tab.dataset.tab === "stats") loadStats();
     });
   });
@@ -744,14 +869,6 @@
   els.refreshRoomsBtn.onclick = refreshRooms;
   els.refreshPlayersBtn.onclick = loadPlayers;
   els.statsBtn.onclick = loadStats;
-  els.refreshLabBtn.onclick = () => { loadLab(); loadServerInfo(); };
-  els.pingBtn.onclick = () => {
-    if (!ws || ws.readyState !== WebSocket.OPEN) {
-      toast("Go to Play and connect first", true);
-      return;
-    }
-    send({ type: "PING", serverTime: Date.now() });
-  };
   els.startBtn.onclick = () => {
     hideResults();
     send({ type: "START_GAME", roomId: currentRoomId });
@@ -793,11 +910,17 @@
     if (e.key === "Enter") els.connectBtn.click();
   });
 
+  window.addEventListener("pagehide", () => {
+    if (currentRoomId || !ws || ws.readyState !== WebSocket.OPEN) return;
+    intentionalClose = true;
+    try { ws.send(JSON.stringify({ type: "GOODBYE" })); } catch (_) {}
+    ws.close();
+  });
+
   setLobbyActions(false);
   showWelcome();
   loadServerInfo();
   loadStats();
-  loadLab();
   loadPlayers();
   loadRoomsHttp();
   setInterval(() => {

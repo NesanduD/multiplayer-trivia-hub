@@ -72,7 +72,7 @@ public class HttpStatsServer implements MatchStatsPublisher, AutoCloseable {
         info.put("tcpPort", tcpPort);
         info.put("wsPort", wsPort);
         info.put("httpPort", port);
-        info.put("players", rooms == null ? 0 : rooms.totalPlayers());
+        info.put("players", rooms == null ? 0 : rooms.connectedPlayers());
         info.put("rooms", rooms == null ? 0 : rooms.totalRooms());
         info.put("wsUrl", "ws://" + browserHost(exchange) + ":" + wsPort);
         info.put("uptimeMs", System.currentTimeMillis() - STARTED_AT);
