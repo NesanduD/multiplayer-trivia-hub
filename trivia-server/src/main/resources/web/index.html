@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div class="bg-orb orb-a" aria-hidden="true"></div>
@@ -18,9 +18,8 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">✦</span>
         <div>
-          <h1>Trivia Hub</h1>
+          <h1>Trivia <span>Hub</span></h1>
           <p class="brand-sub">Play together. Beat the clock.</p>
         </div>
       </div>
@@ -30,7 +29,6 @@
         <nav class="tabs" role="tablist" aria-label="Main">
           <button class="tab active" data-tab="play">Play</button>
           <button class="tab" data-tab="stats">Scores</button>
-          <button class="tab" data-tab="lab">Lab</button>
           <button class="tab" data-tab="help">Help</button>
         </nav>
       </div>
@@ -169,42 +167,24 @@
     <!-- STATS -->
     <section class="tab-panel panel" id="tab-stats">
       <div class="panel-head">
-        <h2>Scores & history</h2>
+        <div>
+          <p class="kicker">Standings</p>
+          <h2>Scores & history</h2>
+        </div>
         <button id="statsBtn" class="btn btn-ghost btn-sm">Refresh</button>
       </div>
-      <div class="lobby-grid">
+      <div class="stats-layout">
         <div>
           <h3>Leaderboard</h3>
-          <pre id="statsBox" class="stats-box">No scores yet.</pre>
+          <div id="statsBox" class="rank-list">
+            <p class="empty-note">Play a match to fill the board.</p>
+          </div>
         </div>
         <div>
           <h3>Recent matches</h3>
-          <pre id="historyBox" class="stats-box">No matches yet.</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- LAB (technical, progressive disclosure) -->
-    <section class="tab-panel panel" id="tab-lab">
-      <div class="panel-head">
-        <div>
-          <h2>Network Lab</h2>
-          <p class="muted">For demos: TCP, UDP, NIO, threads, HTTP.</p>
-        </div>
-        <div class="row">
-          <button id="pingBtn" class="btn btn-primary btn-sm">Ping RTT</button>
-          <button id="refreshLabBtn" class="btn btn-ghost btn-sm">Refresh</button>
-        </div>
-      </div>
-      <div id="conceptGrid" class="concept-grid"></div>
-      <div class="lobby-grid">
-        <div>
-          <h3>Protocol log</h3>
-          <pre id="protocolLog" class="stats-box">Connect from Play to see live messages.</pre>
-        </div>
-        <div>
-          <h3>Services</h3>
-          <ul id="serviceMap" class="people-list"></ul>
+          <div id="historyBox" class="match-list">
+            <p class="empty-note">No matches yet.</p>
+          </div>
         </div>
       </div>
     </section>

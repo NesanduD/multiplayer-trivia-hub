@@ -204,6 +204,16 @@ public class RoomManager {
         return sessionRegistry.playerCount();
     }
 
+    public int connectedPlayers() {
+        int count = 0;
+        for (PlayerSessionRecord record : sessionRegistry.snapshot()) {
+            if (record.isConnected()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     public int totalRooms() {
         return rooms.size();
     }
@@ -221,6 +231,9 @@ public class RoomManager {
     public List<Map<String, Object>> onlinePlayers() {
         List<Map<String, Object>> list = new ArrayList<>();
         for (PlayerSessionRecord record : sessionRegistry.snapshot()) {
+            if (!record.isConnected()) {
+                continue;
+            }
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("playerId", record.getPlayerId());
             row.put("playerName", record.getPlayerName());
